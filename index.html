@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Happy Mother's Day - Bunda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SLOT LAGU & SOUND EFFECT -->
+  <audio id="bgm" src="I love too.mp3" loop></audio>
+  <audio id="sfx-splash" src="Splash Sound Effect.mp3"></audio>
+  <button id="music-btn" class="music-btn" onclick="toggleMusic()">🔊</button>
+  <audio id="sfx-rain" src="Rain Sound Effect - Rain Sounds No copyright sound Effect.mp3" loop></audio>
+
+  <!-- TRANSISI DAUN / RUMPUT NUTUPI LAYAR -->
+  <div id="grass-curtain" class="grass-curtain">
+    <div class="grass-blade b1"></div>
+    <div class="grass-blade b2"></div>
+    <div class="grass-blade b3"></div>
+    <div class="grass-blade b4"></div>
+    <div class="grass-blade b5"></div>
+  </div>
+
+  <!-- LAYAR 0: PEMBUKA (TOMBOL PLAY + MUSIK) -->
+<section id="screen-start" class="screen active start-bg">
+  <p class="start-badge">SPECIAL FOR BUNDA</p>
+  <h1 class="start-title">Happy Mother's Day</h1>
+  <button class="btn-play-start" onclick="startExperience()">▶ PLAY</button>
+</section>
+
+  <!-- LAYAR 1: AIRDROP HUTAN PUBG -->
+  <section id="screen-airdrop" class="screen forest-bg">
+    <div id="airdrop-wrapper" class="drop-anim" onclick="tapAirdrop()">
+      <div class="parachute">
+        <div class="canopy"></div>
+        <div class="strings"></div>
+      </div>
+      <div class="crate">
+        <div class="crate-top"></div>
+        <div class="crate-body"></div>
+      </div>
+      <div class="tap-indicator" id="tap-indicator">0/3</div>
+    </div>
+
+    <div id="loot-container" class="hidden">
+      <div class="loot-row">
+        <div class="loot-item" id="item-awm" onclick="inspectItem('awm')">
+          <img src="awm.png" alt="AWM" />
+        </div>
+        <div class="loot-item" id="item-peluru" onclick="inspectItem('peluru')">
+          <img src="scope.png" alt="scope x8" />
+        </div>
+        <div class="loot-item" id="item-ghillie" onclick="inspectItem('ghillie')">
+          <img src="ghi.png" alt="Ghillie Suit" />
+        </div>
+      </div>
+
+      <!-- Box penjelasan muncul saat item diklik -->
+      <div id="item-desc-box" class="item-desc-box hidden">
+        <strong id="item-title"></strong>
+        <p id="item-text"></p>
+      </div>
+
+      <button id="btn-after-airdrop" class="btn-next hidden" onclick="transitionTo('screen-lovely')">NEXT →</button>
+    </div>
+  </section>
+
+  <!-- LAYAR 2: LOVELY RUNNER (IM SOL MAYUNGIN SUNJAE) -->
+  <section id="screen-lovely" class="screen lovely-bg">
+    <canvas id="lovelyRainCanvas"></canvas>
+    <p class="scene-tag">☔ Scene: Lovely Runner</p>
+
+    <div class="street-stage">
+      <!-- Im Sol (bawa payung kuning) -->
+      <div id="imsol" class="character imsol-pos">
+        <div class="umbrella"></div>
+        <img src="b1393830-273a-40b5-9149-538af0bc7b53.png" alt="Im Sol" class="char-img" />
+      </div>
+
+      <!-- Sunjae (di ujung kanan) -->
+      <div id="sunjae" class="character sunjae-pos">
+        <img src="262246db-a400-473f-b060-86580ac3f6d3.png" alt="Sunjae" class="char-img" />
+      </div>
+
+      <!-- Jalanan jembatan -->
+      <div class="bridge-floor"></div>
+    </div>
+
+    <div class="lovely-controls">
+      <button id="btn-run-sol" class="btn-yellow" onclick="runImSol()">🏃‍♀️ payungin tukang paket</button>
+      <p id="lovely-done-msg" class="hidden"> Im Sol berhasil mayungin Sunjae</p>
+<button id="btn-to-math" class="btn-next hidden" onclick="transitionTo('screen-basket', initBasketGame)">NEXT →</button>    </div>
+  </section>
+
+<!-- LAYAR 2.5: MINI-GAME BASKET (5X MASUK) -->
+  <section id="screen-basket" class="screen basket-bg">
+    <div class="game-top-bar">
+      <button class="btn-back" onclick="transitionTo('screen-lovely')">← Kembali</button>
+      <div class="game-hud">
+        <span>🏀 Masuk: <b id="basket-score">0</b> / 5</span>
+      </div>
+    </div>
+
+    <canvas id="basketCanvas" width="330" height="400"></canvas>
+
+    <div class="basket-controls">
+      <button id="btn-shoot" class="btn-yellow" onclick="shootBall()">lempar</button>
+      <button id="btn-after-basket" class="btn-next hidden" onclick="transitionTo('screen-math')">NEXT →</button>
+    </div>
+  </section>
+  
+  <!-- LAYAR 3: LOVE KARTESIUS NEON MATEMATIKA -->
+  <section id="screen-math" class="screen math-bg">
+    <!-- Tombol pemicu awal (biar diagram gak langsung keluar) -->
+    <div id="math-intro">
+      <button class="btn-neon" onclick="startMathSequence()">fx • Buka Rumus </button>
+    </div>
+
+    <div id="math-stage" class="hidden">
+      <div id="math-formula" class="formula-neon">
+        <span class="f1">x = 16 sin³(t)</span>
+        <span class="f2">y = 13 cos(t) - 5 cos(2t) - 2 cos(3t) - cos(4t)</span>
+      </div>
+
+      <canvas id="mathCanvas" width="330" height="310"></canvas>
+
+      <h1 id="mothers-day-text">Happy Mother's Day</h1>
+      <button id="btn-to-game" class="btn-next hidden" onclick="transitionTo('screen-game', startGame)">MAIN GAME →</button>
+    </div>
+  </section>
+
+  <!-- LAYAR 4: GAME MOTOR HUJAN HINDARI GENANGAN AIR -->
+  <section id="screen-game" class="screen game-bg">
+    <div class="game-top-bar">
+      <button class="btn-back" onclick="transitionTo('screen-math')">← Kembali</button>
+      <div class="game-hud">
+        <span>Skor: <b id="score">0</b> / <b id="max-score">20</b></span>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas" width="340" height="440"></canvas>
+
+    <div class="controls">
+      <button id="btn-left" class="ctrl-btn">⬅️</button>
+      <button id="btn-right" class="ctrl-btn">➡️</button>
+    </div>
+
+    <!-- Overlay Kalah -->
+    <div id="game-over" class="overlay hidden">
+      <div class="overlay-card">
+        <h2>💦 Kena Genangan!</h2>
+        <p>Skor: <span id="final-score">0</span> / 20</p>
+        <button class="btn-next" onclick="startGame()">MAIN LAGI</button>
+      </div>
+    </div>
+
+    <!-- Overlay Menang (Capai Max Score) -->
+    <div id="game-win" class="overlay hidden">
+      <div class="overlay-card win-card">
+        <h2>🏆 yay</h2>
+        <p>Berhasil sampai tujuan (20/20)!</p>
+        <button class="btn-next" onclick="startGame()">MAIN LAGI</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
